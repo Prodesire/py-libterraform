@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 THEME_LOGO = "assets/py-libterraform-logo.png"
 THEME_FAVICON = "assets/py-libterraform-favicon.png"
 LANGUAGE_REDIRECT = "assets/language-redirect.js"
+ANALYTICS = "assets/analytics.js"
 
 
 def read_text(path: str) -> str:
@@ -62,7 +63,10 @@ def public_methods(path: str, class_name: str) -> list[str]:
 def assert_theme_assets(project: dict[str, Any]) -> None:
     asset_prefix = "../" if project["docs_dir"] == "docs/zh" else ""
 
-    assert project["extra_javascript"] == [f"{asset_prefix}{LANGUAGE_REDIRECT}"]
+    assert project["extra_javascript"] == [
+        f"{asset_prefix}{LANGUAGE_REDIRECT}",
+        f"{asset_prefix}{ANALYTICS}",
+    ]
     assert project["theme"]["logo"] == f"{asset_prefix}{THEME_LOGO}"
     assert project["theme"]["favicon"] == f"{asset_prefix}{THEME_FAVICON}"
 
@@ -71,6 +75,7 @@ def test_docs_shared_assets_are_stored_once():
     assert (ROOT / "docs" / THEME_LOGO).is_file()
     assert (ROOT / "docs" / THEME_FAVICON).is_file()
     assert (ROOT / "docs" / LANGUAGE_REDIRECT).is_file()
+    assert (ROOT / "docs" / ANALYTICS).is_file()
     assert not (ROOT / "docs/en/assets").exists()
     assert not (ROOT / "docs/zh/assets").exists()
 
