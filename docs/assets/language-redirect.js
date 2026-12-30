@@ -114,6 +114,7 @@
     });
 
   if (wantsChinese) {
+    document.documentElement.dataset.languageRedirect = "zh";
     window.location.replace(new URL("zh/", window.location.href).toString());
   }
 })();
